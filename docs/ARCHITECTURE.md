@@ -5,7 +5,7 @@
 | Status | Draft v0.1, 2026-12-21 |
 | Based on | `Indian_Legal_Intelligence_Platform_Plan.docx` v1.0, §3–§8 |
 | Execution plan | [`EXECUTION_PLAN.md`](EXECUTION_PLAN.md) |
-| Audience | Founder, legal lead, engineers, coding agents (Claude Code, Copilot) |
+| Audience | Founder, legal lead, engineers, coding agents (Claude Code lead and agents) |
 
 ---
 
@@ -500,7 +500,7 @@ The **expert question set** (product plan §10, §12) is the acceptance test for
 | Spoofed or tampered sources | Allowlisted source domains over TLS; hashes stored; editorial gate; diff-size alarms |
 | Token misuse | Short-lived tokens, audience checks, per-tool scopes, rotation, client revocation in the console |
 | Personal data in logs | Structured logging with redaction; storing query text is a per-tenant privacy setting; retention windows enforced by a job |
-| Secret exposure | Cloud secret manager; no secrets in the repo or in the Copilot agent environment |
+| Secret exposure | Cloud secret manager; no secrets in the repo, agent briefs or agent worktrees |
 
 Before pilot launch: threat model review, an automated security scan, an external pen test, DPDP and vendor DPA review (product plan §8).
 
@@ -548,7 +548,7 @@ Before pilot launch: threat model review, an automated security scan, an externa
 
 ```
 legal_intelligence_platform/
-├── AGENTS.md                  # conventions + the rules in §1 (read by Copilot and Claude)
+├── AGENTS.md                  # conventions + the rules in §1 (read by every agent and contributor)
 ├── CLAUDE.md                  # @AGENTS.md
 ├── backend/
 │   ├── pyproject.toml

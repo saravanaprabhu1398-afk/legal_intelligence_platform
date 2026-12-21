@@ -1,6 +1,7 @@
 # AGENTS.md
 
-Instructions for coding agents (GitHub Copilot, Claude Code) and humans working in this repo.
+Instructions for coding agents (the Claude Code lead and its builder/reviewer agents) and humans
+working in this repo.
 
 **Indian Legal Intelligence Platform:** verified, time-aware Indian legal information over REST and
 MCP for enterprises. Pilot scope: Central (`IN`) + Tamil Nadu (`IN-TN`) law.
@@ -96,6 +97,8 @@ modules, don't edit the contract. Say so in the PR.
 
 ## Scope discipline for agents
 
+- **Builder agents** work in their own git worktree and branch: commit there, never push or merge.
+  The lead pushes, opens the PR and decides on merging (docs/EXECUTION_PLAN.md §4).
 - Change only the paths your issue lists as in scope. If something outside them must change, stop
   and explain in the PR.
 - **Do not modify** these without an issue that explicitly assigns them:
