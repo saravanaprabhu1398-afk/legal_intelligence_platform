@@ -20,7 +20,7 @@ Business, legal and source-rights work stays with the founder and legal reviewer
 | 2026-12-21 | Postgres-only pilot stack (full-text search + pgvector + Postgres queue). | Recommended; adopted (ADR-0001) |
 | 2026-12-21 | **Repo hosted on the founder's personal GitHub account, public.** It moved from a company-managed account whose enterprise policy disables GitHub-hosted Actions runners. | Founder |
 | 2026-12-21 | **GitHub Copilot replaced by Claude agents.** The Claude Code lead runs builder and reviewer subagents (§4). | Founder |
-| 2026-12-21 | Claude may merge agent-built PRs once CI passes and both reviews pass (rules in §4). This carries over the authority the founder gave for Copilot PRs. | Founder (carried over; confirm) |
+| 2026-12-21 | Claude may merge agent-built PRs once CI passes and both reviews pass (rules in §4). This carries over the authority the founder gave for Copilot PRs. | Founder (confirmed 2026-12-21) |
 | pending | **License.** The repo is public but unlicensed, so the code is visible but not reusable until a license is added. | Founder |
 | pending | Vertical. **Assumed: employment and establishment compliance in Tamil Nadu.** | Founder (Architecture D1) |
 | pending | LLM provider + inference location; cloud + data region | Founder (Architecture D2, D3) |
