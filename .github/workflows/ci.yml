@@ -33,7 +33,7 @@ jobs:
       LIP_DATABASE_URL: postgresql+psycopg://lip:lip@localhost:5432/lip
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
