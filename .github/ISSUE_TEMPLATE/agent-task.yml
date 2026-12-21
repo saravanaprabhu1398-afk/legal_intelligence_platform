@@ -1,0 +1,66 @@
+name: Agent task
+description: A scoped engineering task for a Claude builder agent or the lead (docs/EXECUTION_PLAN.md §4).
+labels: ["agent-task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two sentences. What exists when this is done?
+    validations:
+      required: true
+  - type: input
+    id: architecture
+    attributes:
+      label: Architecture reference
+      placeholder: "docs/ARCHITECTURE.md §10 (Ingestion)"
+    validations:
+      required: true
+  - type: input
+    id: pattern
+    attributes:
+      label: Pattern to copy
+      description: An existing file whose structure this change should follow.
+      placeholder: "backend/src/lip/interfaces/rest/routes.py"
+  - type: textarea
+    id: scope
+    attributes:
+      label: Paths in scope
+      description: Only these paths may change. Anything else must be raised in the PR.
+      placeholder: |
+        backend/src/lip/ingest/india_code.py (new)
+        backend/tests/unit/ingest/test_india_code.py (new)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Behaviour plus commands that must pass.
+      value: |
+        - [ ] <behaviour 1>
+        - [ ] Tests cover the new behaviour
+        - [ ] `cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run lint-imports && uv run pytest` passes
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules that apply (AGENTS.md)
+      options:
+        - label: "1 One reasoning path (no logic in interfaces)"
+        - label: "2 Tenant only from credentials"
+        - label: "3 No uncited legal claims"
+        - label: "4 Explicit as-of date"
+        - label: "5 Immutable, permitted sources; fixtures only in tests"
+        - label: "Never invent legal facts"
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on
+      placeholder: "#12, #14 (must be merged first)"
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: Tempting adjacent work that must not be done in this task.
